@@ -1,2 +1,18 @@
-# SistemaVentas
-Proyecto de clase para desarrollar un sistema de ventas utilizando Git y GitHub como herramientas de control de versiones y colaboración.
+# Sistema de Ventas
+
+## Descripción
+Este proyecto tiene como objetivo desarrollar un sistema de ventas como práctica para aprender a utilizar Git y GitHub.
+
+## Objetivos
+- Registrar productos.
+- Registrar clientes.
+- Registrar ventas.
+- Consultar ventas realizadas.
+
+## Integrantes
+- Joelqui Tapia
+- Miguel Alfonso Jimenez
+
+## Herramientas
+- Git
+- GitHub
