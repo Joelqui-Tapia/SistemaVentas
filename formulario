@@ -1,0 +1,442 @@
+
+package formulaio;
+//librerias
+import java.awt.Color;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+//variables publicas
+
+public class calculos_matematicos extends javax.swing.JFrame {
+
+    String op="";
+    public calculos_matematicos() {
+        initComponents();
+        sumar.setSelected(true);
+num1.requestFocus(true);        
+    }
+void limpiar_datos(){
+    num1.setText("");
+    num2.setText("");
+    total.setText("");
+    sumar.setSelected(true);
+    num1.requestFocus(true);
+}    
+    
+    void sumar_numero(){
+             float a=Float.parseFloat(num1.getText());
+float b=Float.parseFloat(num2.getText());
+float resultado=a+b;
+
+total.setText(String.valueOf(resultado));   
+    }
+    void multiplicar_numero(){
+             float a=Float.parseFloat(num1.getText());
+float b=Float.parseFloat(num2.getText());
+float resultado=a*b;
+
+total.setText(String.valueOf(resultado));   
+    }
+    void restar_numero(){
+             float a=Float.parseFloat(num1.getText());
+float b=Float.parseFloat(num2.getText());
+float resultado=a-b;
+
+total.setText(String.valueOf(resultado));   
+    }
+void dividir_numero(){
+             float a=Float.parseFloat(num1.getText());
+float b=Float.parseFloat(num2.getText());
+float resultado=a/b;
+
+total.setText(String.valueOf(resultado));   
+    }
+void agregar_datos(){
+    DefaultTableModel modelo2 = (DefaultTableModel)t_numero.getModel();
+    String [] registros = new String[4];
+    
+    registros[0]=num1.getText();
+    registros[1]=num2.getText();
+    registros[2]=op;
+    registros[3]=total.getText();
+    modelo2.addRow(registros);
+    t_numero.setModel(modelo2);
+}
+    //clases y funciones
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
+    private void initComponents() {
+
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        jPanel1 = new javax.swing.JPanel();
+        num1 = new javax.swing.JTextField();
+        num2 = new javax.swing.JTextField();
+        total = new javax.swing.JTextField();
+        procesar = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        salir = new javax.swing.JButton();
+        sumar = new javax.swing.JRadioButton();
+        multiplicar = new javax.swing.JRadioButton();
+        restar = new javax.swing.JRadioButton();
+        dividir = new javax.swing.JRadioButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        t_numero = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("CALCULOSMATEMATICOS"));
+
+        num1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                num1ActionPerformed(evt);
+            }
+        });
+
+        num2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                num2ActionPerformed(evt);
+            }
+        });
+
+        procesar.setText("PROCESAR");
+        procesar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                procesarActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setText("NUMERO1");
+
+        jLabel2.setText("NUMERO2");
+
+        jLabel3.setText("TOTAL");
+
+        salir.setText("SALIR");
+        salir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                salirActionPerformed(evt);
+            }
+        });
+
+        buttonGroup1.add(sumar);
+        sumar.setText("SUMA");
+        sumar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sumarActionPerformed(evt);
+            }
+        });
+
+        buttonGroup1.add(multiplicar);
+        multiplicar.setText("MULTIPLICACION");
+        multiplicar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                multiplicarActionPerformed(evt);
+            }
+        });
+
+        buttonGroup1.add(restar);
+        restar.setText("RESTA");
+        restar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                restarActionPerformed(evt);
+            }
+        });
+
+        buttonGroup1.add(dividir);
+        dividir.setText("DIVICION");
+        dividir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dividirActionPerformed(evt);
+            }
+        });
+
+        t_numero.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "NUMERO 1", "NUMERO 2", "OPERACION", "TOTAL"
+            }
+        ));
+        t_numero.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                t_numeroMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(t_numero);
+
+        jButton1.setText("LIMPIAR");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(num1, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(num2, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(total, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(dividir)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(salir, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(sumar)
+                            .addComponent(multiplicar)
+                            .addComponent(restar))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(procesar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 869, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(21, 21, 21)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(num1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(num2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(total, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(procesar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jButton1)
+                                .addGap(32, 32, 32)
+                                .addComponent(salir))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(sumar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(multiplicar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(restar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(dividir)
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 335, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+
+        pack();
+    }// </editor-fold>                        
+
+    private void procesarActionPerformed(java.awt.event.ActionEvent evt) {                                         
+if(num1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NUMERO 1 ESTA EN BLANCO");
+    num1.requestFocus(true);
+    return;
+}
+if(num2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NUMERO 2 ESTA EN BLANCO");
+    num2.requestFocus(true);
+    return;
+}
+if(sumar.isSelected()){
+sumar_numero();
+op="SUMA";
+}
+if(multiplicar.isSelected()){
+multiplicar_numero();
+op="MULTIPLICACION";
+}
+if(restar.isSelected()){
+restar_numero();
+op="RESTA";
+}
+if(dividir.isSelected()){
+dividir_numero();
+op="DIVICION";
+}
+agregar_datos();
+    }                                        
+
+    private void salirActionPerformed(java.awt.event.ActionEvent evt) {                                      
+       this.dispose();
+    }                                     
+
+    private void sumarActionPerformed(java.awt.event.ActionEvent evt) {                                      
+procesar.doClick();        // TODO add your handling code here:
+    }                                     
+
+    private void num1ActionPerformed(java.awt.event.ActionEvent evt) {                                     
+if(num1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NUMERO 1 ESTA EN BLANCO");
+    num1.requestFocus(true);
+    return;
+}
+        num2.requestFocus(true);
+num2.setBackground(Color.yellow);
+
+        // TODO add your handling code here:
+    }                                    
+
+    private void num2ActionPerformed(java.awt.event.ActionEvent evt) {                                     
+    if(num1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NUMERO 1 ESTA EN BLANCO");
+    num1.requestFocus(true);
+    return;
+}
+        if(num2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NUMERO 2 ESTA EN BLANCO");
+    num2.requestFocus(true);
+    return;   
+}
+if(sumar.isSelected()){
+sumar_numero();
+op="SUMA";
+}
+if(multiplicar.isSelected()){
+multiplicar_numero();
+op="MULTIPLICACION";
+}
+if(restar.isSelected()){
+restar_numero();
+op="RESTA";
+}
+if(dividir.isSelected()){
+dividir_numero();
+op="DIVICION";
+}
+agregar_datos();
+
+        // TODO add your handling code here:
+    }                                    
+
+    private void multiplicarActionPerformed(java.awt.event.ActionEvent evt) {                                            
+procesar.doClick();        // TODO add your handling code here:
+    }                                           
+
+    private void restarActionPerformed(java.awt.event.ActionEvent evt) {                                       
+procesar.doClick();        // TODO add your handling code here:
+    }                                      
+
+    private void dividirActionPerformed(java.awt.event.ActionEvent evt) {                                        
+procesar.doClick();       // TODO add your handling code here:
+    }                                       
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+limpiar_datos();        // TODO add your handling code here:
+    }                                        
+
+    private void t_numeroMouseClicked(java.awt.event.MouseEvent evt) {                                      
+int fila= t_numero.getSelectedRow();
+if(fila>=0){
+    num1.setText(t_numero.getValueAt(fila,0).toString());
+    num2.setText(t_numero.getValueAt(fila,1).toString());
+    total.setText(t_numero.getValueAt(fila,3).toString());
+op=(t_numero.getValueAt(fila,2).toString());
+if(op.equals("SUMA")){
+sumar.setSelected(true);
+}
+op=(t_numero.getValueAt(fila,2).toString());
+if(op.equals("MULTIPLICACION")){
+multiplicar.setSelected(true);   
+}
+
+  
+}
+// TODO add your handling code here:
+    }                                     
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(calculos_matematicos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(calculos_matematicos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(calculos_matematicos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(calculos_matematicos.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new calculos_matematicos().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify                     
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JRadioButton dividir;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JRadioButton multiplicar;
+    private javax.swing.JTextField num1;
+    private javax.swing.JTextField num2;
+    private javax.swing.JButton procesar;
+    private javax.swing.JRadioButton restar;
+    private javax.swing.JButton salir;
+    private javax.swing.JRadioButton sumar;
+    private javax.swing.JTable t_numero;
+    private javax.swing.JTextField total;
+    // End of variables declaration                   
+}
